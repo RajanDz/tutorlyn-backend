@@ -86,7 +86,7 @@
 
         public String getJwtFromCookie(HttpServletRequest request){
             Cookie cookie = WebUtils.getCookie(request,accessTokenCookieName);
-            if (cookie == null) return null;
+            if (cookie == null || cookie.getValue().isBlank()) return null;
             return cookie.getValue();
         }
 

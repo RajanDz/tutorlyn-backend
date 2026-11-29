@@ -1,7 +1,7 @@
 package com.tutorlyn.tutorlyn.user;
 
 
-import com.tutorlyn.tutorlyn.dto.RegistrationRequest;
+import com.tutorlyn.tutorlyn.auth.RegistrationRequest;
 import com.tutorlyn.tutorlyn.role.Role;
 import jakarta.persistence.*;
 import lombok.AccessLevel;

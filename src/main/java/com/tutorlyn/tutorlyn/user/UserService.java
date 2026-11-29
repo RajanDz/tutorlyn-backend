@@ -1,13 +1,10 @@
-package com.tutorlyn.tutorlyn.service;
+package com.tutorlyn.tutorlyn.user;
 
 
-import com.tutorlyn.tutorlyn.dto.RegistrationRequest;
-import com.tutorlyn.tutorlyn.dto.UserResponse;
+import com.tutorlyn.tutorlyn.auth.RegistrationRequest;
 import com.tutorlyn.tutorlyn.exception.UserAlreadyExistsException;
 import com.tutorlyn.tutorlyn.role.Role;
 import com.tutorlyn.tutorlyn.role.RoleRepository;
-import com.tutorlyn.tutorlyn.user.User;
-import com.tutorlyn.tutorlyn.user.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

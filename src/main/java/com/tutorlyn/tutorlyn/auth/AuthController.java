@@ -1,18 +1,15 @@
-package com.tutorlyn.tutorlyn.controller;
+package com.tutorlyn.tutorlyn.auth;
 
-import com.tutorlyn.tutorlyn.dto.RegistrationRequest;
-import com.tutorlyn.tutorlyn.dto.RotatedToken;
-import com.tutorlyn.tutorlyn.dto.SignInRequest;
-import com.tutorlyn.tutorlyn.dto.UserResponse;
+import com.tutorlyn.tutorlyn.refreshtoken.RotatedToken;
+import com.tutorlyn.tutorlyn.user.UserResponse;
 import com.tutorlyn.tutorlyn.exception.InvalidRefreshTokenException;
 import com.tutorlyn.tutorlyn.refreshtoken.RefreshTokenService;
 import com.tutorlyn.tutorlyn.security.jwt.JwtUtils;
-import com.tutorlyn.tutorlyn.service.UserService;
+import com.tutorlyn.tutorlyn.user.UserService;
 import com.tutorlyn.tutorlyn.user.User;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;

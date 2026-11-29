@@ -1,5 +1,6 @@
-package com.tutorlyn.tutorlyn.dto;
+package com.tutorlyn.tutorlyn.auth;
 
+import com.tutorlyn.tutorlyn.role.UserRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

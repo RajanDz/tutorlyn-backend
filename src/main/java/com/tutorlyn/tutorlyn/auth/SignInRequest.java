@@ -1,4 +1,4 @@
-package com.tutorlyn.tutorlyn.dto;
+package com.tutorlyn.tutorlyn.auth;
 
 import jakarta.validation.constraints.NotBlank;
 

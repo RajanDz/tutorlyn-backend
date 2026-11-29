@@ -1,7 +1,7 @@
 package com.tutorlyn.tutorlyn.security;
 
 import com.tutorlyn.tutorlyn.security.jwt.JwtUtils;
-import com.tutorlyn.tutorlyn.security.user.CustomUserDetailsService;
+import com.tutorlyn.tutorlyn.security.userdetails.CustomUserDetailsService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,6 +1,6 @@
 package com.tutorlyn.tutorlyn.security;
 
-import com.tutorlyn.tutorlyn.security.user.CustomUserDetailsService;
+import com.tutorlyn.tutorlyn.security.userdetails.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

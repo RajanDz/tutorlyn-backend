@@ -1,7 +1,6 @@
 package com.tutorlyn.tutorlyn.refreshtoken;
 
 
-import com.tutorlyn.tutorlyn.dto.RotatedToken;
 import com.tutorlyn.tutorlyn.exception.InvalidRefreshTokenException;
 import com.tutorlyn.tutorlyn.user.User;
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package com.tutorlyn.tutorlyn.security.user;
+package com.tutorlyn.tutorlyn.security.userdetails;
 
 import com.tutorlyn.tutorlyn.user.User;
 import com.tutorlyn.tutorlyn.user.UserRepository;

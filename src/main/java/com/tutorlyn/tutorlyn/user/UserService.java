@@ -2,8 +2,9 @@ package com.tutorlyn.tutorlyn.user;
 
 
 import com.tutorlyn.tutorlyn.auth.RegistrationRequest;
-import com.tutorlyn.tutorlyn.exception.UserAlreadyExistsException;
+import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.role.Role;
+import com.tutorlyn.tutorlyn.role.RoleError;
 import com.tutorlyn.tutorlyn.role.RoleRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,14 +23,14 @@ public class UserService {
 
     public UserResponse registration(RegistrationRequest registrationRequest){
             if (userRepository.findByUsername(registrationRequest.username()).isPresent()){
-                throw new UserAlreadyExistsException("This username already exists!");
+                throw new BusinessException(UserError.USERNAME_ALREADY_EXISTS, registrationRequest.username());
             }
             if (userRepository.findByEmail(registrationRequest.email()).isPresent()){
-                throw new UserAlreadyExistsException("This email already exists!");
+                throw new BusinessException(UserError.EMAIL_ALREADY_EXISTS, registrationRequest.email());
             }
 
             Role role = roleRepository.findByName(registrationRequest.role().toString())
-                    .orElseThrow(() -> new RuntimeException("Role not found " + registrationRequest.role().toString()));
+                    .orElseThrow(() -> new BusinessException(RoleError.NOT_FOUND, registrationRequest.role()));
             Set<Role> roles = new HashSet<>(Set.of(role));
             User user = User.createUser(registrationRequest,passwordEncoder.encode(registrationRequest.password()),roles);
             userRepository.save(user);
@@ -37,6 +38,6 @@ public class UserService {
     }
 
     public User findByUsername(String username){
-        return userRepository.findByUsername(username).orElseThrow(() -> new IllegalArgumentException("User not found"));
+        return userRepository.findByUsername(username).orElseThrow(() -> new BusinessException(UserError.NOT_FOUND_BY_USERNAME, username));
     }
 }

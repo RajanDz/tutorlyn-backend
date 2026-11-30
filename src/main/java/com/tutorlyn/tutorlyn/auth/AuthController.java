@@ -2,7 +2,8 @@ package com.tutorlyn.tutorlyn.auth;
 
 import com.tutorlyn.tutorlyn.refreshtoken.RotatedToken;
 import com.tutorlyn.tutorlyn.user.UserResponse;
-import com.tutorlyn.tutorlyn.exception.InvalidRefreshTokenException;
+import com.tutorlyn.tutorlyn.refreshtoken.RefreshTokenError;
+import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.refreshtoken.RefreshTokenService;
 import com.tutorlyn.tutorlyn.security.jwt.JwtUtils;
 import com.tutorlyn.tutorlyn.user.UserService;
@@ -60,7 +61,7 @@ public class AuthController {
     public ResponseEntity<Void> refresh(HttpServletRequest request){
         Cookie cookie = WebUtils.getCookie(request,refreshTokenCookie);
         if (cookie == null){
-            throw new InvalidRefreshTokenException("Refresh token missing");
+            throw new BusinessException(RefreshTokenError.MISSING);
         }
         String rawToken = cookie.getValue();
         RotatedToken rotatedToken = refreshTokenService.rotation(rawToken);

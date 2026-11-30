@@ -1,7 +1,7 @@
 package com.tutorlyn.tutorlyn.refreshtoken;
 
 
-import com.tutorlyn.tutorlyn.exception.InvalidRefreshTokenException;
+import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.user.User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -53,16 +53,16 @@ public class RefreshTokenService {
         }
     }
 
-    @Transactional(noRollbackFor = InvalidRefreshTokenException.class)
+    @Transactional(noRollbackFor = BusinessException.class)
     public RotatedToken rotation(String rawToken){
-        RefreshToken token = refreshTokenRepository.findByTokenHash(hash(rawToken)).orElseThrow(() -> new InvalidRefreshTokenException("Token not found"));
+        RefreshToken token = refreshTokenRepository.findByTokenHash(hash(rawToken)).orElseThrow(() -> new BusinessException(RefreshTokenError.INVALID));
         if (token.getRevokedAt() != null){
             int revokedTokens = refreshTokenRepository.revokeAllActiveByUser(token.getUser(),Instant.now());
             log.warn("Refresh token reuse detected for user: {}, revoked {} active tokens", token.getUser().getUsername(), revokedTokens);
-            throw new InvalidRefreshTokenException("Token revoked");
+            throw new BusinessException(RefreshTokenError.REVOKED);
         }
         if (token.getExpiryDate().isBefore(Instant.now())){
-            throw new InvalidRefreshTokenException("Token expired");
+            throw new BusinessException(RefreshTokenError.EXPIRED);
         }
 
         token.revokeToken();

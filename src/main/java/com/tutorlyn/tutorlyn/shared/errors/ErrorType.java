@@ -1,4 +1,4 @@
-package com.tutorlyn.tutorlyn.shared;
+package com.tutorlyn.tutorlyn.shared.errors;
 
 public enum ErrorType {
     FAILURE,

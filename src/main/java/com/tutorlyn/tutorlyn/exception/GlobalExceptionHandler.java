@@ -14,6 +14,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.ErrorResponse;
@@ -73,6 +74,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(CommonError.UNEXPECTED);
     }
 
+    @ExceptionHandler(InternalAuthenticationServiceException.class)
+    public ProblemDetail handleInternalAuthentication(InternalAuthenticationServiceException ex){
+        log.error("Internal authentication error", ex);
+        return problem(CommonError.UNEXPECTED);
+    }
     // ------------------------------------------------------------------
     // Spring MVC exceptions: overrides of ResponseEntityExceptionHandler
     // ------------------------------------------------------------------

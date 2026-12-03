@@ -48,7 +48,6 @@ public class AuthController {
     @PostMapping("/signin")
     public ResponseEntity<Void> signIn(@Valid @RequestBody SignInRequest signInRequest){
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(signInRequest.username(),signInRequest.password()));
-        SecurityContextHolder.getContext().setAuthentication(authentication);
         User user = userService.findByUsername(authentication.getName());
         ResponseCookie accessToken = jwtUtils.generateAccessToken(user.getUsername());
         String rawToken = refreshTokenService.createRefreshToken(user);

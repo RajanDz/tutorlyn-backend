@@ -1,7 +1,6 @@
 package com.tutorlyn.tutorlyn.user;
 
 
-import com.tutorlyn.tutorlyn.auth.RegistrationRequest;
 import com.tutorlyn.tutorlyn.role.Role;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -86,18 +85,21 @@ public class User {
     private Set<Role> roles = new HashSet<>();
 
 
-    public static User createUser(RegistrationRequest registrationRequest,String hashedPassword,Set<Role> roles){
+    public static User createUser(String firstName,String lastname,String username,
+                                  String email,String hashedPassword,String phoneNumber,
+                                  LocalDate dateOfBirth,String countryCode,String city,
+                                  String timezone,Set<Role> roles){
         return new User(
-                registrationRequest.firstname(),
-                registrationRequest.lastname(),
-                registrationRequest.username(),
-                registrationRequest.email(),
+                firstName,
+                lastname,
+                username,
+                email,
                 hashedPassword,
-                registrationRequest.phoneNumber(),
-                registrationRequest.dateOfBirth(),
-                registrationRequest.countryCode(),
-                registrationRequest.city(),
-                registrationRequest.timezone(),
+                phoneNumber,
+                dateOfBirth,
+                countryCode,
+                city,
+                timezone,
                 roles
         );
     }

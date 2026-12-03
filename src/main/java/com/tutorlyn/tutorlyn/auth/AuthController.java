@@ -1,6 +1,7 @@
 package com.tutorlyn.tutorlyn.auth;
 
 import com.tutorlyn.tutorlyn.refreshtoken.RotatedToken;
+import com.tutorlyn.tutorlyn.user.RegistrationRequest;
 import com.tutorlyn.tutorlyn.user.UserResponse;
 import com.tutorlyn.tutorlyn.refreshtoken.RefreshTokenError;
 import com.tutorlyn.tutorlyn.shared.errors.BusinessException;

@@ -1,12 +1,10 @@
 package com.tutorlyn.tutorlyn.user;
 
 
-import com.tutorlyn.tutorlyn.auth.RegistrationRequest;
 import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.role.Role;
 import com.tutorlyn.tutorlyn.role.RoleError;
 import com.tutorlyn.tutorlyn.role.RoleRepository;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -33,7 +31,13 @@ public class UserService {
             Role role = roleRepository.findByName(registrationRequest.role().toString())
                     .orElseThrow(() -> new BusinessException(RoleError.NOT_FOUND, registrationRequest.role()));
             Set<Role> roles = new HashSet<>(Set.of(role));
-            User user = User.createUser(registrationRequest,passwordEncoder.encode(registrationRequest.password()),roles);
+
+            User user = User.createUser(registrationRequest.firstname(),registrationRequest.lastname(),
+                    registrationRequest.username(),registrationRequest.email(),
+                    passwordEncoder.encode(registrationRequest.password()),registrationRequest.phoneNumber()
+                    ,registrationRequest.dateOfBirth(),registrationRequest.countryCode()
+                    ,registrationRequest.city(),registrationRequest.timezone(),roles);
+
             userRepository.save(user);
             return new UserResponse(user.getId(),user.getUsername(),user.getEmail());
     }

@@ -1,14 +1,14 @@
 package com.tutorlyn.tutorlyn.auth;
 
-import com.tutorlyn.tutorlyn.refreshtoken.RotatedToken;
-import com.tutorlyn.tutorlyn.user.RegistrationRequest;
-import com.tutorlyn.tutorlyn.user.UserResponse;
 import com.tutorlyn.tutorlyn.refreshtoken.RefreshTokenError;
-import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.refreshtoken.RefreshTokenService;
+import com.tutorlyn.tutorlyn.refreshtoken.RotatedToken;
 import com.tutorlyn.tutorlyn.security.jwt.JwtUtils;
-import com.tutorlyn.tutorlyn.user.UserService;
+import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
+import com.tutorlyn.tutorlyn.user.RegistrationRequest;
 import com.tutorlyn.tutorlyn.user.User;
+import com.tutorlyn.tutorlyn.user.UserResponse;
+import com.tutorlyn.tutorlyn.user.UserService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -21,8 +21,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.WebUtils;
 
 @RestController

@@ -1,10 +1,10 @@
 package com.tutorlyn.tutorlyn.user;
 
 
-import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.role.Role;
 import com.tutorlyn.tutorlyn.role.RoleError;
 import com.tutorlyn.tutorlyn.role.RoleRepository;
+import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

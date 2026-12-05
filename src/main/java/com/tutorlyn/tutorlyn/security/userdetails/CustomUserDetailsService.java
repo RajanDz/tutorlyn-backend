@@ -2,7 +2,6 @@ package com.tutorlyn.tutorlyn.security.userdetails;
 
 import com.tutorlyn.tutorlyn.user.User;
 import com.tutorlyn.tutorlyn.user.UserRepository;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

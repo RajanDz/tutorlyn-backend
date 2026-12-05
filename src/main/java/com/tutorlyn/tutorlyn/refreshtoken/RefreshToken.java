@@ -24,7 +24,7 @@ public class RefreshToken {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "token_hash", unique = true, nullable = false)
+    @Column(name = "token_hash", unique = true, nullable = false, length = 64)
     private String tokenHash;
 
     @Column(name = "revoked_at")
@@ -33,7 +33,7 @@ public class RefreshToken {
     @Column(name = "expiry_date", nullable = false)
     private Instant expiryDate;
 
-    @CreationTimestamp()
+    @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private Instant createdAt;
 

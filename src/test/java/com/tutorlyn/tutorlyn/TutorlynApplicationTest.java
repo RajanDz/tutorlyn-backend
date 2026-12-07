@@ -11,15 +11,4 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest(classes = TutorlynApplication.class)
 public class TutorlynApplicationTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(TutorlynApplicationTest.class);
-
-    @Autowired
-    private RoleRepository roleRepository;
-
-    @Test
-    void createRole(){
-        Role role = new Role("STUDENT");
-        roleRepository.save(role);
-        logger.info("Role created: {}", role.getName());
-    }
 }

@@ -5,6 +5,7 @@ import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.user.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -30,29 +31,56 @@ class RefreshTokenServiceTest {
     @InjectMocks
     private RefreshTokenService refreshTokenService;
 
-    private User testUser(){
+    private User testUser() {
         Set<Role> roles = new HashSet<>();
-        return new User("Rajan","Dzaferadzovic","Rajan44","test@gmail.com","Rajan123","22", LocalDate.of(2005,2,5),"ME","PG","EU", roles);
+        return new User("John", "Doe", "JohnDoe44", "test@gmail.com", "John44", "22", LocalDate.of(2000, 1, 1), "DE", "Berlin", "EU", roles);
     }
 
     @Test
     void rotation_unknownToken_throwsInvalid() {
-          when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.empty());
+        when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.empty());
         BusinessException ex = assertThrows(BusinessException.class,
-                () -> refreshTokenService.rotation("nepostojeci-token"));
-        assertEquals(RefreshTokenError.INVALID,ex.getError());
+                () -> refreshTokenService.rotation("old_raw_token"));
+        assertEquals(RefreshTokenError.INVALID, ex.getError());
     }
 
     @Test
-    void rotation_revokedToken_revokesAllUserTokens(){
+    void rotation_revokedToken_revokesAllUserTokens() {
         User user = testUser();
-        RefreshToken token = new RefreshToken(user,"token_hash",Instant.now().plusSeconds(3600));
+        RefreshToken token = new RefreshToken(user, "token_hash", Instant.now().plusSeconds(3600));
         token.revokeToken();
         when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.of(token));
         BusinessException ex = assertThrows(BusinessException.class,
-                () -> refreshTokenService.rotation("raw"));
-        assertEquals(RefreshTokenError.REVOKED,ex.getError());
-        verify(refreshTokenRepository).revokeAllActiveByUser(eq(user),any());
+                () -> refreshTokenService.rotation("old_raw_token"));
+        assertEquals(RefreshTokenError.REVOKED, ex.getError());
+        verify(refreshTokenRepository).revokeAllActiveByUser(eq(user), any());
         verify(refreshTokenRepository, never()).save(any());
+    }
+
+    @Test
+    void rotation_expiredToken_throwsExpired() {
+        User user = testUser();
+        RefreshToken token = new RefreshToken(user, "token_hash", Instant.now().minusSeconds(60));
+        when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.of(token));
+        BusinessException ex = assertThrows(BusinessException.class,
+                () -> refreshTokenService.rotation("old_raw_token"));
+        assertEquals(RefreshTokenError.EXPIRED, ex.getError());
+        verify(refreshTokenRepository, never()).save(any());
+        verify(refreshTokenRepository, never()).revokeAllActiveByUser(any(), any());
+    }
+
+    @Test
+    void rotation_validToken_returnsNewToken() {
+        User user = testUser();
+        RefreshToken token = new RefreshToken(user, "token_hash", Instant.now().plusSeconds(3600));
+        when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.of(token));
+        RotatedToken result = refreshTokenService.rotation("old_raw_token");
+        ArgumentCaptor<RefreshToken> captor = ArgumentCaptor.forClass(RefreshToken.class);
+        verify(refreshTokenRepository).save(captor.capture());
+        RefreshToken saved = captor.getValue();
+        assertEquals(user, saved.getUser());
+        assertNotEquals(result.rawToken(), saved.getTokenHash());
+        assertNotNull(token.getRevokedAt());
+        assertEquals(user.getUsername(), result.username());
     }
 }

@@ -83,4 +83,17 @@ class RefreshTokenServiceTest {
         assertNotNull(token.getRevokedAt());
         assertEquals(user.getUsername(), result.username());
     }
+
+    @Test
+    void createRefreshToken_savesHashNotRawToken(){
+        User user = testUser();
+        String resultRawToken = refreshTokenService.createRefreshToken(user);
+        ArgumentCaptor<RefreshToken> captor = ArgumentCaptor.forClass(RefreshToken.class);
+        verify(refreshTokenRepository).save(captor.capture());
+        RefreshToken token = captor.getValue();
+        assertNotEquals(resultRawToken,token.getTokenHash());
+        assertEquals(64,token.getTokenHash().length());
+        assertEquals(user,token.getUser());
+        assertNull(token.getRevokedAt());
+    }
 }

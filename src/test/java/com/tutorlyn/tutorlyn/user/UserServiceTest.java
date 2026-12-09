@@ -43,22 +43,14 @@ class UserServiceTest {
         return new User("John", "Doe", "JohnDoe44", "test@gmail.com", "John44", "22", LocalDate.of(2000, 1, 1), "DE", "Berlin", "EU", roles);
     }
 
+    private RegistrationRequest validRequest() {
+        return new RegistrationRequest("John", "Doe", "JohnDoe44", "johndoe@gmail.com", LocalDate.of(2000, 1, 1), "1234678343", "DE", "EU", "Berlin", "JohnDoe44", UserRole.STUDENT);
+    }
+
     @Test
     void registration_usernameTaken_throwsUsernameAlreadyExists() {
         User existingUser = testUser();
-        RegistrationRequest registrationRequest = new RegistrationRequest(
-                "John",
-                "Doe",
-                "JohnDoe44",
-                "johndoe@gmail.com",
-                LocalDate.of(2000, 1, 1),
-                "1234678343",
-                "DE",
-                "EU",
-                "Berlin",
-                "JohnDoe44",
-                UserRole.STUDENT
-        );
+        RegistrationRequest registrationRequest = validRequest();
         when(userRepository.findByUsername(any())).thenReturn(Optional.of(existingUser));
         BusinessException ex = assertThrows(BusinessException.class, () -> {
             userService.registration(registrationRequest);
@@ -67,4 +59,14 @@ class UserServiceTest {
         verify(userRepository, never()).save(any());
     }
 
+    @Test
+    void registration_emailTaken_throwsEmailAlreadyExists() {
+        User existingUser = testUser();
+        RegistrationRequest registrationRequest = validRequest();
+        when(userRepository.findByUsername(any())).thenReturn(Optional.empty());
+        when(userRepository.findByEmail(any())).thenReturn(Optional.of(existingUser));
+        BusinessException ex = assertThrows(BusinessException.class, () -> userService.registration(registrationRequest));
+        assertEquals(UserError.EMAIL_ALREADY_EXISTS, ex.getError());
+        verify(userRepository, never()).save(any());
+    }
 }

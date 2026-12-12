@@ -85,15 +85,41 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void createRefreshToken_savesHashNotRawToken(){
+    void createRefreshToken_savesHashNotRawToken() {
         User user = testUser();
         String resultRawToken = refreshTokenService.createRefreshToken(user);
         ArgumentCaptor<RefreshToken> captor = ArgumentCaptor.forClass(RefreshToken.class);
         verify(refreshTokenRepository).save(captor.capture());
         RefreshToken token = captor.getValue();
-        assertNotEquals(resultRawToken,token.getTokenHash());
-        assertEquals(64,token.getTokenHash().length());
-        assertEquals(user,token.getUser());
+        assertNotEquals(resultRawToken, token.getTokenHash());
+        assertEquals(64, token.getTokenHash().length());
+        assertEquals(user, token.getUser());
         assertNull(token.getRevokedAt());
+    }
+
+    @Test
+    void revokeTokenOnLogout_activeToken_revokesToken() {
+        User user = testUser();
+        RefreshToken token = new RefreshToken(user, "token_hash", Instant.now().plusSeconds(120));
+        when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.of(token));
+        refreshTokenService.revokeTokenOnLogout("old_raw_token");
+        assertNotNull(token.getRevokedAt());
+    }
+
+    @Test
+    void revokeTokenOnLogout_unknownToken_doesNotThrow() {
+        when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.empty());
+        assertDoesNotThrow(() -> refreshTokenService.revokeTokenOnLogout("unknown_raw_token"));
+    }
+
+    @Test
+    void revokeTokenOnLogout_alreadyRevokedToken_keepsOriginalRevokedAt() {
+        User user = testUser();
+        RefreshToken token = new RefreshToken(user, "token_hash", Instant.now().plusSeconds(120));
+        token.revokeToken();
+        Instant revokedAt = token.getRevokedAt();
+        when(refreshTokenRepository.findByTokenHash(any())).thenReturn(Optional.of(token));
+        refreshTokenService.revokeTokenOnLogout("old_raw_token");
+        assertSame(revokedAt, token.getRevokedAt());
     }
 }

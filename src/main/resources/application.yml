@@ -9,12 +9,13 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
-    show-sql: true
+    show-sql: false
+    open-in-view: false
     hibernate:
       ddl-auto: validate
 app:
-    jwtSecret: ${JWT_SECRET}
-    accessTokenCookie: ${ACCESS_TOKEN_COOKIE}
-    accessTokenExpirationMs: ${JWT_EXPIRATION_MS}
-    refreshTokenCookie: ${REFRESH_TOKEN_COOKIE}
-    refreshTokenExpirationMs: ${REFRESH_TOKEN_EXPIRATION_MS}
+  jwtSecret: ${JWT_SECRET}
+  accessTokenCookie: ${ACCESS_TOKEN_COOKIE}
+  accessTokenExpirationMs: ${JWT_EXPIRATION_MS}
+  refreshTokenCookie: ${REFRESH_TOKEN_COOKIE}
+  refreshTokenExpirationMs: ${REFRESH_TOKEN_EXPIRATION_MS}

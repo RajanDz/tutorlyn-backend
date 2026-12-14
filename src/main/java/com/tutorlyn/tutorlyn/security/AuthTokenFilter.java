@@ -38,7 +38,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 log.debug("Context successfully populated.");
             } catch (UsernameNotFoundException e) {
-                log.warn("User from valid token no longer exists:{} ", username);
+                log.warn("User from valid token no longer exists: {}", username);
             }
         } else {
             log.debug("No valid JWT in request");

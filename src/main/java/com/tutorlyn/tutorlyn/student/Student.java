@@ -47,4 +47,10 @@ public class Student {
     public Student(User user) {
         this.user = user;
     }
+
+    public void updateStudentProfile(EducationLevel educationLevel, Byte schoolYear,String institutionName){
+            this.educationLevel = educationLevel;
+            this.schoolYear = schoolYear;
+            this.institutionName = institutionName;
+    }
 }

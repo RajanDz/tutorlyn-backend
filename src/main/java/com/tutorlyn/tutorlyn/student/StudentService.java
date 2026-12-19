@@ -10,11 +10,9 @@ public class StudentService {
 
     private final StudentRepository studentRepository;
 
-
     public Student createProfile(User user) {
         Student student = new Student(user);
-        studentRepository.save(student);
-        return student;
+        Student savedProfile = studentRepository.save(student);
+        return savedProfile;
     }
-
 }

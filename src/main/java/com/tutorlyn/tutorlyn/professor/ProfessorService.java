@@ -10,9 +10,9 @@ public class ProfessorService {
 
     private final ProfessorRepository professorRepository;
 
-    public Professor createProfile(User user){
+    public Professor createProfile(User user) {
         Professor professor = new Professor(user);
-        professorRepository.save(professor);
-        return professor;
-    };
+        Professor savedProfile = professorRepository.save(professor);
+        return savedProfile;
+    }
 }

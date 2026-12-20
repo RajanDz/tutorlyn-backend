@@ -12,8 +12,8 @@ public record RegistrationRequest(
         ,@NotBlank @Size(max = 254) @Email String email
         ,@NotNull @Past LocalDate dateOfBirth
         ,@NotBlank @Size(max = 20) String phoneNumber
-        ,@NotBlank @Size(min = 2,max = 2) String countryCode,
-        @NotBlank @Size(max = 50) String timezone
+        ,@NotBlank @Size(min = 2,max = 2) String countryCode
+        ,@NotBlank @Size(max = 50) String timezone
         ,@NotBlank @Size(max = 100) String city
         ,@NotBlank @Size(min = 8,max = 72)
         @Pattern(regexp = ".*[!@#$%^&*()_+=-].*", message = "Password needs to contain minimum one special character")

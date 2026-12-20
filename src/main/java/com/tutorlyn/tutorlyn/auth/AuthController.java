@@ -33,36 +33,36 @@ import org.springframework.web.util.WebUtils;
 public class AuthController {
 
 
-    @Value("${app.refreshTokenCookie}")
-    private String refreshTokenCookie;
-
-
     private final AuthenticationManager authenticationManager;
     private final UserService userService;
     private final JwtUtils jwtUtils;
     private final RefreshTokenService refreshTokenService;
+    @Value("${app.refreshTokenCookie}")
+    private String refreshTokenCookie;
+
     @PostMapping("/signup")
-    public ResponseEntity<UserResponse> registration(@Valid @RequestBody RegistrationRequest registrationRequest){
+    public ResponseEntity<UserResponse> registration(@Valid @RequestBody RegistrationRequest registrationRequest) {
         UserResponse user = userService.registration(registrationRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 
     @PostMapping("/signin")
-    public ResponseEntity<Void> signIn(@Valid @RequestBody SignInRequest signInRequest){
-        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(signInRequest.username(),signInRequest.password()));
+    public ResponseEntity<Void> signIn(@Valid @RequestBody SignInRequest signInRequest) {
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(signInRequest.username(), signInRequest.password()));
         User user = userService.findByUsername(authentication.getName());
         ResponseCookie accessToken = jwtUtils.generateAccessToken(user.getUsername());
         String rawToken = refreshTokenService.createRefreshToken(user);
         ResponseCookie refreshToken = jwtUtils.generateRefreshToken(rawToken);
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,accessToken.toString())
-                .header(HttpHeaders.SET_COOKIE,refreshToken.toString())
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, accessToken.toString())
+                .header(HttpHeaders.SET_COOKIE, refreshToken.toString())
                 .build();
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<Void> refresh(HttpServletRequest request){
-        Cookie cookie = WebUtils.getCookie(request,refreshTokenCookie);
-        if (cookie == null){
+    public ResponseEntity<Void> refresh(HttpServletRequest request) {
+        Cookie cookie = WebUtils.getCookie(request, refreshTokenCookie);
+        if (cookie == null) {
             throw new BusinessException(RefreshTokenError.MISSING);
         }
         String rawToken = cookie.getValue();
@@ -70,22 +70,24 @@ public class AuthController {
         String username = rotatedToken.username();
         ResponseCookie accessToken = jwtUtils.generateAccessToken(username);
         ResponseCookie refreshToken = jwtUtils.generateRefreshToken(rotatedToken.rawToken());
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,accessToken.toString())
-                .header(HttpHeaders.SET_COOKIE,refreshToken.toString())
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, accessToken.toString())
+                .header(HttpHeaders.SET_COOKIE, refreshToken.toString())
                 .build();
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout(HttpServletRequest request){
-        Cookie cookie = WebUtils.getCookie(request,refreshTokenCookie);
-        if (cookie != null){
+    public ResponseEntity<Void> logout(HttpServletRequest request) {
+        Cookie cookie = WebUtils.getCookie(request, refreshTokenCookie);
+        if (cookie != null) {
             refreshTokenService.revokeTokenOnLogout(cookie.getValue());
         }
         ResponseCookie accessToken = jwtUtils.clearAccessCookie();
         ResponseCookie refreshToken = jwtUtils.clearRefreshCookie();
 
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,accessToken.toString())
-                .header(HttpHeaders.SET_COOKIE,refreshToken.toString())
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, accessToken.toString())
+                .header(HttpHeaders.SET_COOKIE, refreshToken.toString())
                 .build();
     }
 

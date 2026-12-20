@@ -1,6 +1,5 @@
 package com.tutorlyn.tutorlyn.student;
 
-
 import com.tutorlyn.tutorlyn.user.User;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -48,9 +47,9 @@ public class Student {
         this.user = user;
     }
 
-    public void updateStudentProfile(EducationLevel educationLevel, Byte schoolYear,String institutionName){
-            this.educationLevel = educationLevel;
-            this.schoolYear = schoolYear;
-            this.institutionName = institutionName;
+    public void updateProfile(EducationLevel educationLevel, Byte schoolYear, String institutionName) {
+        this.educationLevel = educationLevel;
+        this.schoolYear = schoolYear;
+        this.institutionName = institutionName;
     }
 }

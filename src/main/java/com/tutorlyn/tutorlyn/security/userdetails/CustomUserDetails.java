@@ -2,6 +2,7 @@ package com.tutorlyn.tutorlyn.security.userdetails;
 
 import com.tutorlyn.tutorlyn.user.User;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -9,22 +10,23 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
 public class CustomUserDetails implements UserDetails {
 
-    private String username;
-    private String password;
-    private Collection<? extends GrantedAuthority> authorities;
+    @Getter
+    private final UUID id;
+    private final String username;
+    private final String password;
+    private final Collection<? extends GrantedAuthority> authorities;
 
 
-    public static UserDetails build (User user){
-        List<GrantedAuthority> authorityList = user.getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))
-                .collect(Collectors.toList());
+    public static CustomUserDetails build(User user) {
+        List<GrantedAuthority> authorityList = user.getRoles().stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase())).collect(Collectors.toList());
 
-        return new CustomUserDetails(user.getUsername(),user.getPassword(),authorityList);
+        return new CustomUserDetails(user.getId(), user.getUsername(), user.getPassword(), authorityList);
     }
 
     @Override

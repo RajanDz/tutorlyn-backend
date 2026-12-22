@@ -25,9 +25,13 @@ public class StudentService {
     public StudentProfileResponse updateProfile(UUID id, UpdateStudentProfileRequest updateStudentProfile){
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(StudentError.NOT_FOUND));
-        student.updateProfile(updateStudentProfile.educationLevel()
+        student.updateProfile(
+                updateStudentProfile.educationLevel()
                 ,updateStudentProfile.schoolYear()
                 ,updateStudentProfile.institutionName());
-        return new StudentProfileResponse(student.getEducationLevel(),student.getSchoolYear(),student.getInstitutionName());
+        return new StudentProfileResponse(
+                student.getEducationLevel(),
+                student.getSchoolYear(),
+                student.getInstitutionName());
     }
 }

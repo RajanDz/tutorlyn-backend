@@ -21,10 +21,12 @@ public class CustomUserDetails implements UserDetails {
     private final String username;
     private final String password;
     private final Collection<? extends GrantedAuthority> authorities;
-
-
+    
     public static CustomUserDetails build(User user) {
-        List<GrantedAuthority> authorityList = user.getRoles().stream().map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase())).collect(Collectors.toList());
+        List<GrantedAuthority> authorityList = user.getRoles()
+                .stream()
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))
+                .collect(Collectors.toList());
 
         return new CustomUserDetails(user.getId(), user.getUsername(), user.getPassword(), authorityList);
     }

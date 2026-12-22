@@ -21,7 +21,7 @@ public class CustomUserDetails implements UserDetails {
     private final String username;
     private final String password;
     private final Collection<? extends GrantedAuthority> authorities;
-    
+
     public static CustomUserDetails build(User user) {
         List<GrantedAuthority> authorityList = user.getRoles()
                 .stream()

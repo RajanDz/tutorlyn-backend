@@ -12,8 +12,18 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class StudentService {
 
-
     private final StudentRepository studentRepository;
+
+    private Student findStudent(UUID id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(StudentError.NOT_FOUND));
+    }
+
+    @Transactional(readOnly = true)
+    public StudentProfileResponse getProfile(UUID id) {
+        Student student = findStudent(id);
+        return StudentProfileResponse.from(student);
+    }
 
     public Student createProfile(User user) {
         Student student = new Student(user);
@@ -22,16 +32,12 @@ public class StudentService {
     }
 
     @Transactional
-    public StudentProfileResponse updateProfile(UUID id, UpdateStudentProfileRequest updateStudentProfile){
-        Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new BusinessException(StudentError.NOT_FOUND));
+    public StudentProfileResponse updateProfile(UUID id, UpdateStudentProfileRequest updateStudentProfile) {
+        Student student = findStudent(id);
         student.updateProfile(
-                updateStudentProfile.educationLevel()
-                ,updateStudentProfile.schoolYear()
-                ,updateStudentProfile.institutionName());
-        return new StudentProfileResponse(
-                student.getEducationLevel(),
-                student.getSchoolYear(),
-                student.getInstitutionName());
+                updateStudentProfile.educationLevel(),
+                updateStudentProfile.schoolYear(),
+                updateStudentProfile.institutionName());
+        return StudentProfileResponse.from(student);
     }
 }

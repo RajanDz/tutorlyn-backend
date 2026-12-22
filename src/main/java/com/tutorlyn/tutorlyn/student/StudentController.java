@@ -6,20 +6,23 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/students")
+@PreAuthorize("hasRole('STUDENT')")
 @RequiredArgsConstructor
 public class StudentController {
 
     private final StudentService studentService;
 
+    @GetMapping("/me")
+    public ResponseEntity<StudentProfileResponse> getProfile(@AuthenticationPrincipal CustomUserDetails principal){
+        StudentProfileResponse profileResponse = studentService.getProfile(principal.getId());
+        return ResponseEntity.ok(profileResponse);
+    }
+
     @PatchMapping("/me")
-    @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<StudentProfileResponse> updateProfile(
             @AuthenticationPrincipal CustomUserDetails principal,
             @RequestBody @Valid UpdateStudentProfileRequest studentProfileRequest

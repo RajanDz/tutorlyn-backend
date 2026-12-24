@@ -1,9 +1,6 @@
 package com.tutorlyn.tutorlyn.security.jwt;
 
-import io.jsonwebtoken.ExpiredJwtException;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
@@ -89,6 +86,8 @@ public class JwtUtils {
             logger.debug("JWT claims string is empty: {}", e.getMessage());
         } catch (SignatureException e) {
             logger.warn("JWT signature is invalid: {}", e.getMessage());
+        } catch (JwtException e) {
+            logger.warn("Jwt token rejected: {}", e.getMessage());
         }
         return false;
     }

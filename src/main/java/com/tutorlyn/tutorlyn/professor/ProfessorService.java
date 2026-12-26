@@ -25,6 +25,7 @@ public class ProfessorService {
         return savedProfile;
     }
 
+    @Transactional(readOnly = true)
     public ProfessorProfileResponse getProfile(UUID id){
         Professor professor = findProfessor(id);
         return ProfessorProfileResponse.from(professor);

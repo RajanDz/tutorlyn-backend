@@ -16,7 +16,7 @@ public class ProfessorController {
 
     private final ProfessorService professorService;
 
-    @GetMapping("me")
+    @GetMapping("/me")
     public ResponseEntity<ProfessorProfileResponse> getProfile(@AuthenticationPrincipal CustomUserDetails principal){
         return ResponseEntity.ok(professorService.getProfile(principal.getId()));
     }

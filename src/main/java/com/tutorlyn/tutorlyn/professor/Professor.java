@@ -58,4 +58,22 @@ public class Professor {
     public Professor(User user) {
         this.user = user;
     }
+
+    public void updateProfile(
+            String headline,
+            String bio,
+            BigDecimal hourlyRate,
+            Byte yearsOfExperience,
+            Boolean teachesOnline,
+            Boolean teachesAtHome,
+            Boolean travelsToStudent
+    ) {
+        this.headline = headline;
+        this.bio = bio;
+        this.hourlyRate = hourlyRate;
+        this.yearsOfExperience = yearsOfExperience;
+        this.teachesOnline = teachesOnline;
+        this.teachesAtHome = teachesAtHome;
+        this.travelsToStudent = travelsToStudent;
+    }
 }

@@ -10,23 +10,25 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class ProfessorServiceTest {
 
     @Mock
     private ProfessorRepository professorRepository;
-
     @InjectMocks
     private ProfessorService professorService;
+    private final UUID id = UUID.randomUUID();
 
     private User testUser() {
         Role role = new Role(UserRole.PROFESSOR.toString());
@@ -50,12 +52,32 @@ class ProfessorServiceTest {
 
     @Test
     void getProfile_professorNotFound_throwsNotFound() {
-        UUID id = UUID.randomUUID();
+        when(professorRepository.findById(id)).thenReturn(Optional.empty());
+
+        BusinessException ex = assertThrows(BusinessException.class, () -> professorService.getProfile(id));
+
+        assertEquals(ProfessorError.NOT_FOUND,
+                ex.getError());
+    }
+
+    @Test
+    void updateProfile_professorNotFound_throwsNotFound() {
+        UpdateProfessorProfileRequest profileRequest = new UpdateProfessorProfileRequest(
+                "Headline text",
+                "Bio text",
+                new BigDecimal("20.00"),
+                (byte) 1,
+                true,
+                false,
+                false);
+
         when(professorRepository.findById(id)).thenReturn(Optional.empty());
 
         BusinessException ex = assertThrows(BusinessException.class,
-                () -> professorService.getProfile(id));
+                () -> professorService.updateProfile(id, profileRequest));
 
         assertEquals(ProfessorError.NOT_FOUND, ex.getError());
+
+        verify(professorRepository, never()).save(any());
     }
 }

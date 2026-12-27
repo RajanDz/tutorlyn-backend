@@ -2,6 +2,7 @@ package com.tutorlyn.tutorlyn.professor;
 
 import com.tutorlyn.tutorlyn.role.Role;
 import com.tutorlyn.tutorlyn.role.UserRole;
+import com.tutorlyn.tutorlyn.shared.errors.BusinessException;
 import com.tutorlyn.tutorlyn.user.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -9,15 +10,14 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import java.util.UUID;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
-
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class ProfessorServiceTest {
@@ -48,4 +48,14 @@ class ProfessorServiceTest {
         assertFalse(professor.isTravelsToStudent());
     }
 
+    @Test
+    void getProfile_professorNotFound_throwsNotFound() {
+        UUID id = UUID.randomUUID();
+        when(professorRepository.findById(id)).thenReturn(Optional.empty());
+
+        BusinessException ex = assertThrows(BusinessException.class,
+                () -> professorService.getProfile(id));
+
+        assertEquals(ProfessorError.NOT_FOUND, ex.getError());
+    }
 }

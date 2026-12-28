@@ -56,8 +56,7 @@ class ProfessorServiceTest {
 
         BusinessException ex = assertThrows(BusinessException.class, () -> professorService.getProfile(id));
 
-        assertEquals(ProfessorError.NOT_FOUND,
-                ex.getError());
+        assertEquals(ProfessorError.NOT_FOUND, ex.getError());
     }
 
     @Test
@@ -79,5 +78,35 @@ class ProfessorServiceTest {
         assertEquals(ProfessorError.NOT_FOUND, ex.getError());
 
         verify(professorRepository, never()).save(any());
+    }
+
+    @Test
+    void getProfile_professorExists_returnsProfile() {
+        User user = testUser();
+        Professor professor = new Professor(user);
+        professor.updateProfile(
+                "Headline text",
+                "Bio text",
+                new BigDecimal("20.00"),
+                (byte) 1,
+                true,
+                false,
+                true
+        );
+
+        when(professorRepository.findById(user.getId())).thenReturn(Optional.of(professor));
+
+        ProfessorProfileResponse profileResponse = professorService.getProfile(user.getId());
+
+        ProfessorProfileResponse expectedResponse = new ProfessorProfileResponse(
+                "Headline text",
+                "Bio text",
+                new BigDecimal("20.00"),
+                (byte) 1,
+                true,
+                false,
+                true
+        );
+        assertEquals(expectedResponse, profileResponse);
     }
 }

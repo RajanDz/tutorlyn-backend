@@ -14,7 +14,7 @@ public class ProfessorService {
 
     private final ProfessorRepository professorRepository;
 
-    public Professor findProfessor(UUID id){
+    private Professor findProfessor(UUID id){
         return professorRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ProfessorError.NOT_FOUND));
     }

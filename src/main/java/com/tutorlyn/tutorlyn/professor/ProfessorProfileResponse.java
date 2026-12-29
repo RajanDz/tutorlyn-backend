@@ -1,7 +1,5 @@
 package com.tutorlyn.tutorlyn.professor;
 
-import jakarta.validation.constraints.*;
-
 import java.math.BigDecimal;
 
 public record ProfessorProfileResponse(String headline,

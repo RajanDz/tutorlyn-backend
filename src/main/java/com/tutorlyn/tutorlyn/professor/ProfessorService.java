@@ -14,7 +14,7 @@ public class ProfessorService {
 
     private final ProfessorRepository professorRepository;
 
-    private Professor findProfessor(UUID id){
+    private Professor findProfessor(UUID id) {
         return professorRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ProfessorError.NOT_FOUND));
     }
@@ -26,13 +26,13 @@ public class ProfessorService {
     }
 
     @Transactional(readOnly = true)
-    public ProfessorProfileResponse getProfile(UUID id){
+    public ProfessorProfileResponse getProfile(UUID id) {
         Professor professor = findProfessor(id);
         return ProfessorProfileResponse.from(professor);
     }
 
     @Transactional
-    public ProfessorProfileResponse updateProfile(UUID id, UpdateProfessorProfileRequest updateProfessorProfileRequest){
+    public ProfessorProfileResponse updateProfile(UUID id, UpdateProfessorProfileRequest updateProfessorProfileRequest) {
         Professor professor = findProfessor(id);
         professor.updateProfile(updateProfessorProfileRequest.headline(),
                 updateProfessorProfileRequest.bio(),

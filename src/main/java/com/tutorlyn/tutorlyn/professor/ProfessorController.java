@@ -17,13 +17,15 @@ public class ProfessorController {
     private final ProfessorService professorService;
 
     @GetMapping("/me")
-    public ResponseEntity<ProfessorProfileResponse> getProfile(@AuthenticationPrincipal CustomUserDetails principal){
+    public ResponseEntity<ProfessorProfileResponse> getProfile(@AuthenticationPrincipal CustomUserDetails principal) {
         return ResponseEntity.ok(professorService.getProfile(principal.getId()));
     }
 
     @PatchMapping("/me")
-    public ResponseEntity<ProfessorProfileResponse> updateProfile(@AuthenticationPrincipal CustomUserDetails principal,
-                                                                  @Valid @RequestBody UpdateProfessorProfileRequest updateProfessorProfileRequest){
+    public ResponseEntity<ProfessorProfileResponse> updateProfile(
+            @AuthenticationPrincipal CustomUserDetails principal,
+            @Valid @RequestBody UpdateProfessorProfileRequest updateProfessorProfileRequest
+    ) {
         ProfessorProfileResponse profileResponse = professorService.updateProfile(principal.getId(), updateProfessorProfileRequest);
         return ResponseEntity.ok(profileResponse);
     }

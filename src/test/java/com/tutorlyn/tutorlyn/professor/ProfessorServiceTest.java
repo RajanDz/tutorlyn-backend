@@ -109,4 +109,34 @@ class ProfessorServiceTest {
         );
         assertEquals(expectedResponse, profileResponse);
     }
+
+    @Test
+    void updateProfile_professorExists_updatesProfile() {
+        UpdateProfessorProfileRequest profileRequest = new UpdateProfessorProfileRequest(
+                "Headline text",
+                "Bio text",
+                new BigDecimal("20.00"),
+                (byte) 1,
+                true,
+                false,
+                true);
+        User user = testUser();
+        Professor professor = new Professor(user);
+        when(professorRepository.findById(user.getId())).thenReturn(Optional.of(professor));
+
+        ProfessorProfileResponse updatedResult = professorService.updateProfile(user.getId(), profileRequest);
+
+        ProfessorProfileResponse expectedResponse = new ProfessorProfileResponse(
+                "Headline text",
+                "Bio text",
+                new BigDecimal("20.00"),
+                (byte) 1,
+                true,
+                false,
+                true
+        );
+
+        assertEquals(expectedResponse, updatedResult);
+        verify(professorRepository, never()).save(any());
+    }
 }

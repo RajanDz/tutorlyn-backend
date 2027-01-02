@@ -16,6 +16,7 @@ public record UpdateProfessorProfileRequest(
 ) {
 
     @AssertTrue(message = "One of the ways to hold classes must be set")
+    @Schema(hidden = true)
     public boolean isTeachingModeSelected() {
         return Boolean.TRUE.equals(teachesOnline)
                 || Boolean.TRUE.equals(teachesAtHome)

@@ -33,7 +33,7 @@ public class WebConfig {
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(restAuthenticationEntryPoint)
                         .accessDeniedHandler(restAccessDeniedHandler))
-                .authorizeHttpRequests(request -> request.requestMatchers("/api/v1/auth/**", "/error").permitAll()
+                .authorizeHttpRequests(request -> request.requestMatchers("/api/v1/auth/**", "/v3/api-docs/**" , "/swagger-ui/**","/error").permitAll()
                         .anyRequest().authenticated());
 
         httpSecurity.addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
